@@ -68,29 +68,49 @@ class _DetailPageState extends State<DetailPage> {
     final shirt = widget.shirt;
 
     return Scaffold(
-      appBar: AppBar(title: Text(shirt.name)),
+      appBar: AppBar(
+        backgroundColor: const Color.fromARGB(255, 250, 171, 91),
+        title: Text(shirt.name),
+      ),
       body: Padding(
         padding: const EdgeInsets.all(16),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            AspectRatio(
-              aspectRatio: 4 / 3,
-              child: ClipRRect(
-                borderRadius: BorderRadius.circular(16),
-                child: _buildImage(shirt.image),
-              ),
+            // ✅ แสดงรูป 2 รูป (ด้านหน้า + ด้านหลัง)
+            Row(
+              children: [
+                Expanded(
+                  child: ClipRRect(
+                    borderRadius: BorderRadius.circular(16),
+                    child: _buildImage(shirt.image),
+                  ),
+                ),
+                const SizedBox(width: 10),
+                Expanded(
+                  child: ClipRRect(
+                    borderRadius: BorderRadius.circular(16),
+                    child: _buildImage(
+                      shirt.imageBack ?? shirt.image, // ใช้ imageBack ถ้ามี
+                    ),
+                  ),
+                ),
+              ],
             ),
+
             const SizedBox(height: 16),
 
-            Text(shirt.name,
-                style: const TextStyle(fontSize: 20, fontWeight: FontWeight.bold)),
+            Text(
+              shirt.name,
+              style: const TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
+            ),
             Text(shirt.brand, style: const TextStyle(color: Colors.black54)),
             Text(getType(shirt.type),
                 style: const TextStyle(color: Colors.black54)),
 
             const SizedBox(height: 16),
-            const Text("เลือกไซส์", style: TextStyle(fontWeight: FontWeight.w600)),
+            const Text("เลือกไซส์",
+                style: TextStyle(fontWeight: FontWeight.w600)),
             const SizedBox(height: 8),
             _buildSizeSelector(),
 

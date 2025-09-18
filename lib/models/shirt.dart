@@ -13,7 +13,6 @@ String getType(ProductType t) {
       return "ชุดเดรส";
     case ProductType.shirt:
       return "ชุดเซ็ท";
-    
   }
 }
 
@@ -41,7 +40,8 @@ class Shirt {
   final ShirtSize size;
   final int chest;
   final double price;
-  final String image;
+  final String image;      
+  final String? imageBack;  
 
   Shirt({
     required this.name,
@@ -51,5 +51,6 @@ class Shirt {
     required this.chest,
     required this.price,
     required this.image,
+    this.imageBack,          
   });
 }
